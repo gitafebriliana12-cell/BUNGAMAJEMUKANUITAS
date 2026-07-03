@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260703-01-8e174c8"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Ajar Bunga Majemuk dan Anuitas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <script src="/_sdk/e063511df281944a.editing_sdk.js" integrity="sha512-Xa8p4aPfoMxVnzxQE2WAG0FfoaPLxdjOJMfUZGm1yZosJTYmnNDvgLkJ2EoN0i3zxjeQVAzUMSXNvTKQVqbXyQ=="></script>
+  <style>
+    :root{--vh:1vh}
+    body{font-family:'DM Sans',sans-serif}
+    .heading-font{font-family:'Fraunces',serif}
+    .nav-item{transition:all .2s}
+    .nav-item.active{background:rgba(255,255,255,.15);border-left:3px solid #fbbf24}
+    .nav-item:hover{background:rgba(255,255,255,.1)}
+    .tab-content{display:none;animation:fadeIn .3s}
+    .tab-content.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .card{background:white;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+    .formula-box{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px 16px;border-radius:0 8px 8px 0;font-family:'Cascadia Code',Consolas,monospace;font-weight:700;color:#14532d;margin:12px 0}
+    .quiz-opt{cursor:pointer;transition:all .15s}
+    .quiz-opt:hover{transform:translateX(4px)}
+    .quiz-opt.correct{background:#dcfce7!important;border-color:#16a34a!important}
+    .quiz-opt.wrong{background:#fef2f2!important;border-color:#dc2626!important}
+    .toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:8px;background:#1e293b;color:white;z-index:999;animation:slideUp .3s}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .step-num{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:white;background:linear-gradient(135deg,#2563eb,#7c3aed);flex-shrink:0}
+    .callout{border-radius:10px;padding:12px 14px;margin:8px 0;font-size:14px}
+    .callout-blue{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
+    .callout-green{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+    .callout-amber{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+    .callout-purple{background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95}
+  </style>
+  <script src="/_sdk/0b3af1c300e720aa.resizing_sdk.js" type="text/javascript" integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full min-h-screen">
+  <div class="flex w-full" style="min-height:calc(100 * min(var(--vh,1vh),1vh))">
+   <aside id="sidebar" class="w-72 flex-shrink-0 bg-gradient-to-b from-slate-800 to-slate-900 text-white p-4 overflow-y-auto hidden md:block">
+    <div class="mb-5 p-4 rounded-xl bg-white/5 border border-white/10">
+     <p class="text-[11px] font-bold text-amber-200 uppercase tracking-wider mb-1">Matematika Fase F</p>
+     <h1 data-template-id="app-title" class="canva-text heading-font text-lg font-bold text-amber-300"></h1>
+     <p data-template-id="app-subtitle" class="canva-text text-xs text-slate-300 mt-1"></p>
+    </div>
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1">Utama</p>
+    <nav class="space-y-0.5" id="nav-list"><button class="nav-item active w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="home"><i data-lucide="home" class="w-4 h-4"></i> Beranda</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="peta"><i data-lucide="map" class="w-4 h-4"></i> Pemetaan</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="deep"><i data-lucide="sprout" class="w-4 h-4"></i> Deep Learning</button>
+     <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mt-3 mb-1">Pertemuan</p><button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="l5"><i data-lucide="percent" class="w-4 h-4"></i> 1. Bunga Tunggal &amp; Majemuk</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="l6"><i data-lucide="landmark" class="w-4 h-4"></i> 2. Investasi &amp; Pinjaman</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="l7"><i data-lucide="repeat" class="w-4 h-4"></i> 3. Anuitas</button>
+     <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mt-3 mb-1">Aktivitas</p><button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="lkpd"><i data-lucide="file-text" class="w-4 h-4"></i> LKPD &amp; Proyek</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="calc"><i data-lucide="calculator" class="w-4 h-4"></i> Kalkulator</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="sim"><i data-lucide="line-chart" class="w-4 h-4"></i> Simulasi</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="quiz"><i data-lucide="check-circle" class="w-4 h-4"></i> Kuis</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="assess"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Asesmen</button> <button class="nav-item w-full text-left px-3 py-2 rounded text-sm flex items-center gap-2" data-tab="reflect"><i data-lucide="book-open" class="w-4 h-4"></i> Refleksi</button>
+    </nav>
+   </aside>
+   <div class="md:hidden fixed top-0 left-0 right-0 bg-slate-800 text-white p-3 flex items-center justify-between z-50"><span class="heading-font text-amber-300 font-bold text-sm">Modul Deep Learning</span> <button id="mobile-menu-btn" class="p-1"><i data-lucide="menu" class="w-5 h-5"></i></button>
+   </div>
+   <main class="flex-1 overflow-y-auto p-4 md:p-8 pt-16 md:pt-8 bg-slate-50"><!-- HOME -->
+    <div class="tab-content active" id="tab-home">
+     <div class="card p-0 overflow-hidden mb-6"><img data-template-id="hero-image" class="canva-image w-full h-48 md:h-64 object-cover" loading="lazy">
+      <div class="p-6">
+       <h2 data-template-id="hero-title" class="canva-text heading-font text-2xl font-bold text-slate-800"></h2>
+       <p data-template-id="hero-desc" class="canva-text text-slate-600 mt-2"></p>
+       <div class="flex flex-wrap gap-2 mt-3"><span class="text-xs font-bold px-2 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Fase F</span> <span class="text-xs font-bold px-2 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">Kelas XII</span> <span class="text-xs font-bold px-2 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">8 JP / 4 Pertemuan</span> <span class="text-xs font-bold px-2 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">PBL + Proyek</span>
+       </div>
+       <div class="grid md:grid-cols-2 gap-3 mt-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+         <h4 class="font-semibold text-sm text-blue-900 mb-1">📊 Bunga Majemuk</h4>
+         <p class="text-xs text-blue-800">Mₙ = M₀(1 + b)ⁿ · Konversi periode, tabungan, investasi jangka panjang</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+         <h4 class="font-semibold text-sm text-emerald-900 mb-1">💳 Anuitas</h4>
+         <p class="text-xs text-emerald-800">A = b·M·(1+b)ⁿ / ((1+b)ⁿ−1) · Cicilan tetap, kredit, pinjaman</p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div data-template-id="card-1" class="canva-card card p-5">
+       <div class="text-2xl mb-2">
+        📈
+       </div>
+       <h3 data-template-id="card-1-title" class="canva-text font-semibold text-slate-800 mb-1"></h3>
+       <p data-template-id="card-1-desc" class="canva-text text-sm text-slate-600"></p>
+      </div>
+      <div data-template-id="card-2" class="canva-card card p-5">
+       <div class="text-2xl mb-2">
+        💡
+       </div>
+       <h3 data-template-id="card-2-title" class="canva-text font-semibold text-slate-800 mb-1"></h3>
+       <p data-template-id="card-2-desc" class="canva-text text-sm text-slate-600"></p>
+      </div>
+      <div data-template-id="card-3" class="canva-card card p-5">
+       <div class="text-2xl mb-2">
+        🎯
+       </div>
+       <h3 data-template-id="card-3-title" class="canva-text font-semibold text-slate-800 mb-1"></h3>
+       <p data-template-id="card-3-desc" class="canva-text text-sm text-slate-600"></p>
+      </div>
+     </div>
+     <div class="card p-5">
+      <h3 data-template-id="cp-title" class="canva-text font-bold text-slate-800 mb-2"></h3>
+      <p data-template-id="cp-text" class="canva-text text-sm text-slate-600 leading-relaxed"></p>
+     </div>
+    </div><!-- PETA -->
+    <div class="tab-content" id="tab-peta">
+     <div class="card p-6">
+      <h2 data-template-id="peta-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-4"></h2>
+      <div class="overflow-auto">
+       <table class="w-full text-sm border-collapse">
+        <thead>
+         <tr class="bg-slate-100">
+          <th class="border border-slate-200 p-2 text-left">No</th>
+          <th class="border border-slate-200 p-2 text-left">Materi</th>
+          <th class="border border-slate-200 p-2 text-left">Fokus</th>
+          <th class="border border-slate-200 p-2 text-left">Produk</th>
+         </tr>
+        </thead>
+        <tbody id="map-tbody"></tbody>
+       </table>
+      </div>
+     </div>
+    </div><!-- DEEP LEARNING -->
+    <div class="tab-content" id="tab-deep">
+     <div class="card p-6 mb-4">
+      <h2 data-template-id="deep-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-4"></h2>
+      <div class="space-y-4">
+       <div class="flex gap-3 items-start">
+        <div class="step-num">
+         1
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-3 flex-1">
+         <h4 class="font-semibold text-sm">Memahami</h4>
+         <p class="text-xs text-slate-600 mt-1">Murid mengamati pola tabungan, pertumbuhan investasi, dan cicilan melalui pertanyaan, tabel, dan contoh nyata.</p>
+        </div>
+       </div>
+       <div class="flex gap-3 items-start">
+        <div class="step-num">
+         2
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-3 flex-1">
+         <h4 class="font-semibold text-sm">Mengaplikasi</h4>
+         <p class="text-xs text-slate-600 mt-1">Murid menyelesaikan masalah kontekstual menggunakan rumus bunga tunggal, majemuk, dan anuitas.</p>
+        </div>
+       </div>
+       <div class="flex gap-3 items-start">
+        <div class="step-num">
+         3
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-3 flex-1">
+         <h4 class="font-semibold text-sm">Merefleksi</h4>
+         <p class="text-xs text-slate-600 mt-1">Murid menganalisis strategi, menafsirkan grafik, dan menyimpulkan keputusan keuangan yang rasional.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- LESSONS -->
+    <div class="tab-content" id="tab-l5"></div>
+    <div class="tab-content" id="tab-l6"></div>
+    <div class="tab-content" id="tab-l7"></div><!-- LKPD -->
+    <div class="tab-content" id="tab-lkpd">
+     <div class="card p-6 mb-4">
+      <h2 data-template-id="lkpd-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-2"></h2>
+      <p data-template-id="lkpd-desc" class="canva-text text-sm text-slate-600"></p>
+     </div>
+     <div id="lkpd-list"></div>
+    </div><!-- CALCULATOR -->
+    <div class="tab-content" id="tab-calc">
+     <div class="card p-6 mb-4">
+      <h2 data-template-id="calc-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-4"></h2>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-slate-50 rounded-lg p-4 border">
+        <h4 class="font-semibold text-slate-800 mb-3 text-sm">Bunga Tunggal &amp; Majemuk</h4>
+        <div class="space-y-2">
+         <div>
+          <label class="text-xs text-slate-500" for="ci-m">Modal awal</label><input id="ci-m" type="number" class="w-full border rounded px-2 py-1 text-sm" value="3000000">
+         </div>
+         <div>
+          <label class="text-xs text-slate-500" for="ci-i">Bunga per periode (%)</label><input id="ci-i" type="number" class="w-full border rounded px-2 py-1 text-sm" value="6" step="0.01">
+         </div>
+         <div>
+          <label class="text-xs text-slate-500" for="ci-n">Jumlah periode</label><input id="ci-n" type="number" class="w-full border rounded px-2 py-1 text-sm" value="4">
+         </div>
+        </div><button onclick="calcInt()" class="mt-3 bg-blue-600 text-white px-4 py-1.5 rounded text-sm hover:bg-blue-700">Bandingkan</button>
+        <div id="res-int" class="mt-3 text-sm"></div>
+       </div>
+       <div class="bg-slate-50 rounded-lg p-4 border">
+        <h4 class="font-semibold text-slate-800 mb-3 text-sm">Anuitas / Cicilan Tetap</h4>
+        <div class="space-y-2">
+         <div>
+          <label class="text-xs text-slate-500" for="cn-pv">Pinjaman (PV)</label><input id="cn-pv" type="number" class="w-full border rounded px-2 py-1 text-sm" value="15000000">
+         </div>
+         <div>
+          <label class="text-xs text-slate-500" for="cn-i">Bunga per periode (%)</label><input id="cn-i" type="number" class="w-full border rounded px-2 py-1 text-sm" value="1.2" step="0.01">
+         </div>
+         <div>
+          <label class="text-xs text-slate-500" for="cn-n">Jumlah periode</label><input id="cn-n" type="number" class="w-full border rounded px-2 py-1 text-sm" value="18">
+         </div>
+        </div><button onclick="calcAnn()" class="mt-3 bg-green-600 text-white px-4 py-1.5 rounded text-sm hover:bg-green-700">Hitung Cicilan</button>
+        <div id="res-ann" class="mt-3 text-sm"></div>
+       </div>
+      </div>
+     </div>
+    </div><!-- SIMULATION -->
+    <div class="tab-content" id="tab-sim">
+     <div class="card p-6">
+      <h2 data-template-id="sim-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-4"></h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+       <div>
+        <label class="text-xs text-slate-500" for="sm-m">Modal awal</label><input id="sm-m" type="number" class="w-full border rounded px-2 py-1 text-sm" value="2000000">
+       </div>
+       <div>
+        <label class="text-xs text-slate-500" for="sm-r1">Bunga 1 (%)</label><input id="sm-r1" type="number" class="w-full border rounded px-2 py-1 text-sm" value="4" step="0.1">
+       </div>
+       <div>
+        <label class="text-xs text-slate-500" for="sm-r2">Bunga 2 (%)</label><input id="sm-r2" type="number" class="w-full border rounded px-2 py-1 text-sm" value="6" step="0.1">
+       </div>
+       <div>
+        <label class="text-xs text-slate-500" for="sm-r3">Bunga 3 (%)</label><input id="sm-r3" type="number" class="w-full border rounded px-2 py-1 text-sm" value="8" step="0.1">
+       </div>
+      </div>
+      <div class="mb-3" style="max-width:180px">
+       <label class="text-xs text-slate-500" for="sm-y">Lama tahun</label><input id="sm-y" type="number" class="w-full border rounded px-2 py-1 text-sm" value="10">
+      </div><button onclick="drawSim()" class="bg-blue-600 text-white px-4 py-1.5 rounded text-sm hover:bg-blue-700 mb-4">Buat Grafik</button>
+      <div style="height:320px">
+       <canvas id="sim-canvas" width="900" height="320"></canvas>
+      </div>
+      <div id="sim-result" class="mt-3 text-sm text-slate-600"></div>
+     </div>
+    </div><!-- QUIZ -->
+    <div class="tab-content" id="tab-quiz">
+     <div class="card p-6">
+      <h2 data-template-id="quiz-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-2"></h2>
+      <p data-template-id="quiz-desc" class="canva-text text-slate-600 text-sm mb-4"></p>
+      <div id="quiz-container"></div>
+      <div id="quiz-score" class="mt-4 text-center hidden">
+       <div class="text-3xl font-bold text-emerald-600" id="quiz-score-text"></div><button onclick="resetQuiz()" class="mt-3 bg-slate-600 text-white px-4 py-2 rounded text-sm">Ulangi Kuis</button> <button onclick="saveQuizScore()" class="mt-3 bg-amber-500 text-white px-4 py-2 rounded text-sm ml-2">Simpan Skor</button>
+      </div>
+     </div>
+    </div><!-- ASSESSMENT -->
+    <div class="tab-content" id="tab-assess">
+     <div class="card p-6 mb-4">
+      <h2 data-template-id="assess-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-4"></h2>
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+       <div>
+        <h4 class="font-semibold text-sm mb-2">Asesmen Awal</h4>
+        <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+         <li>Apa arti bunga 10% per tahun?</li>
+         <li>Jika Rp100.000 bertambah 10%, berapa nilainya?</li>
+         <li>Apa perbedaan bunga tunggal dan majemuk?</li>
+         <li>Apa yang dimaksud cicilan tetap?</li>
+         <li>Mengapa total pembayaran cicilan lebih besar dari pinjaman?</li>
+        </ol>
+       </div>
+       <div>
+        <h4 class="font-semibold text-sm mb-2">Asesmen Formatif</h4>
+        <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+         <li>Observasi diskusi kelompok</li>
+         <li>Jawaban LKPD</li>
+         <li>Kuis interaktif</li>
+         <li>Refleksi individu</li>
+         <li>Tabel dan grafik simulasi</li>
+        </ul>
+       </div>
+      </div>
+      <h4 class="font-semibold text-sm mb-2">Rubrik Proyek Simulasi</h4>
+      <div class="overflow-auto">
+       <table class="w-full text-xs border-collapse">
+        <thead>
+         <tr class="bg-slate-100">
+          <th class="border border-slate-200 p-2">Aspek</th>
+          <th class="border border-slate-200 p-2">Skor 4</th>
+          <th class="border border-slate-200 p-2">Skor 3</th>
+          <th class="border border-slate-200 p-2">Skor 2</th>
+          <th class="border border-slate-200 p-2">Skor 1</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td class="border border-slate-200 p-2">Pemahaman konsep</td>
+          <td class="border border-slate-200 p-2">Sangat tepat</td>
+          <td class="border border-slate-200 p-2">Cukup tepat</td>
+          <td class="border border-slate-200 p-2">Sebagian tepat</td>
+          <td class="border border-slate-200 p-2">Belum tepat</td>
+         </tr>
+         <tr>
+          <td class="border border-slate-200 p-2">Model matematika</td>
+          <td class="border border-slate-200 p-2">Lengkap &amp; sesuai</td>
+          <td class="border border-slate-200 p-2">Cukup sesuai</td>
+          <td class="border border-slate-200 p-2">Kurang lengkap</td>
+          <td class="border border-slate-200 p-2">Tidak sesuai</td>
+         </tr>
+         <tr>
+          <td class="border border-slate-200 p-2">Perhitungan</td>
+          <td class="border border-slate-200 p-2">Benar &amp; runtut</td>
+          <td class="border border-slate-200 p-2">Sedikit salah</td>
+          <td class="border border-slate-200 p-2">Banyak salah</td>
+          <td class="border border-slate-200 p-2">Tidak ada proses</td>
+         </tr>
+         <tr>
+          <td class="border border-slate-200 p-2">Tabel/grafik</td>
+          <td class="border border-slate-200 p-2">Jelas &amp; informatif</td>
+          <td class="border border-slate-200 p-2">Cukup jelas</td>
+          <td class="border border-slate-200 p-2">Kurang lengkap</td>
+          <td class="border border-slate-200 p-2">Tidak ada</td>
+         </tr>
+         <tr>
+          <td class="border border-slate-200 p-2">Analisis parameter</td>
+          <td class="border border-slate-200 p-2">Mendalam</td>
+          <td class="border border-slate-200 p-2">Umum</td>
+          <td class="border border-slate-200 p-2">Terbatas</td>
+          <td class="border border-slate-200 p-2">Tidak ada</td>
+         </tr>
+         <tr>
+          <td class="border border-slate-200 p-2">Presentasi</td>
+          <td class="border border-slate-200 p-2">Komunikatif</td>
+          <td class="border border-slate-200 p-2">Cukup jelas</td>
+          <td class="border border-slate-200 p-2">Kurang runtut</td>
+          <td class="border border-slate-200 p-2">Tidak mampu</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+       <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+        <h4 class="font-semibold text-sm text-red-800 mb-2">Remedial</h4>
+        <ul class="list-disc list-inside text-xs text-red-700 space-y-1">
+         <li>Bimbingan bunga tunggal menggunakan tabel</li>
+         <li>Tutor sebaya untuk bunga majemuk</li>
+         <li>Latihan anuitas dengan angka sederhana</li>
+         <li>Latihan membaca grafik pertumbuhan</li>
+        </ul>
+       </div>
+       <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
+        <h4 class="font-semibold text-sm text-emerald-800 mb-2">Pengayaan</h4>
+        <ul class="list-disc list-inside text-xs text-emerald-700 space-y-1">
+         <li>Membandingkan investasi bunga bulanan dan tahunan</li>
+         <li>Menganalisis total pembayaran dengan beberapa tenor</li>
+         <li>Membuat infografis literasi keuangan</li>
+         <li>Simulasi tabungan pendidikan 5 tahun</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div><!-- REFLECTION -->
+    <div class="tab-content" id="tab-reflect">
+     <div class="card p-6">
+      <h2 data-template-id="reflect-title" class="canva-text heading-font text-xl font-bold text-slate-800 mb-2"></h2>
+      <p data-template-id="reflect-desc" class="canva-text text-slate-600 text-sm mb-4"></p>
+      <form id="reflect-form" class="space-y-3">
+       <div class="grid md:grid-cols-2 gap-3">
+        <div>
+         <label class="text-xs font-medium text-slate-700" for="ref-name">Nama Murid</label><input id="ref-name" type="text" class="w-full border rounded-lg px-3 py-2 text-sm mt-1" required>
+        </div>
+        <div>
+         <label class="text-xs font-medium text-slate-700" for="ref-mod">Materi</label><select id="ref-mod" class="w-full border rounded-lg px-3 py-2 text-sm mt-1"><option>Bunga Tunggal dan Majemuk</option><option>Investasi dan Pinjaman</option><option>Anuitas</option><option>Penyelidikan Grafis</option></select>
+        </div>
+       </div>
+       <div>
+        <label class="text-xs font-medium text-slate-700" for="ref-text">Refleksi</label><textarea id="ref-text" rows="4" class="w-full border rounded-lg px-3 py-2 text-sm mt-1" placeholder="Apa yang kamu pahami, apa yang masih sulit?" required></textarea>
+       </div><button type="submit" id="ref-submit" class="bg-amber-500 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-amber-600">Simpan Refleksi</button>
+      </form>
+      <div id="reflect-history" class="mt-6 space-y-3"></div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <div id="toast-container"></div>
+  <script>
+    const lessons=[{no:1,title:'Bunga Tunggal & Majemuk',focus:'Menghitung dan memahami bunga majemuk dengan periode konversi.',formula:'Mₙ = M₀(1 + b)ⁿ',meaningful:'Tabungan bank, deposito, investasi jangka panjang.',objective:['Memahami konsep bunga majemuk.','Menentukan periode dan suku bunga per periode.','Menghitung nilai akhir dengan bunga majemuk.'],problem:'Pak Jaka menabung Rp40.000.000 di bank dengan bunga 6%/tahun, penggabungan triwulanan. Berapa nilai tabungannya setelah 2 periode kedua?',mindful:'Murid menyadari pentingnya mengkonversi periode dan suku bunga sesuai frekuensi penggabungan.',joyful:'Murid membandingkan berbagai skenario tabungan melalui kalkulator interaktif.',activities:['Guru menjelaskan rumus Mₙ = M₀(1 + b)ⁿ dan konversi periode.','Murid mengidentifikasi M₀, b, n dari contoh Pak Jaka.','Murid menghitung langkah demi langkah dengan kalkulator.','Murid menyelesaikan contoh Ibu Susan (4% per tahun, triwulanan, 9 bulan).','Murid mengerjakan latihan Hanin (10%/tahun, tanpa biaya, 3 tahun).'],lkpd:['Pak Jaka: M₀=40.000.000, P=6%, periode triwulan, n=2. Hitung Mₙ.','Ibu Susan: M₀=12.000.000, P=4%, periode triwulan, 9 bulan. Hitung Mₙ.','Hanin: M₀=1.000.000, P=10%/tahun, 3 tahun. Hitung total bunga.']},{no:2,title:'Investasi & Pinjaman',focus:'Memodelkan investasi dan pinjaman.',formula:'A = M(1+i)ᵗ',meaningful:'Membandingkan pilihan investasi, risiko utang.',objective:['Membuat model investasi.','Membuat model pinjaman.','Menganalisis pengaruh suku bunga dan waktu.'],problem:'Dua orang berinvestasi Rp5.000.000. A: 5% selama 10 tahun. B: 10% selama 5 tahun. Mana lebih besar?',mindful:'Murid mengidentifikasi parameter M, i, dan t sebelum menghitung.',joyful:'Murid berperan sebagai konsultan keuangan.',activities:['Guru menampilkan dua pilihan investasi.','Murid mengidentifikasi modal, bunga, waktu.','Murid menghitung nilai akhir.','Murid menganalisis kasus pinjaman.','Kelompok menyampaikan rekomendasi.'],lkpd:['Bandingkan dua pilihan investasi.','Hitung utang Rp5.000.000 bunga 2%/bulan selama 6 bulan.','Tulis kesimpulan.']},{no:3,title:'Anuitas',focus:'Menghitung cicilan tetap pinjaman dengan rumus anuitas.',formula:'A = b·M·(1+b)ⁿ / ((1+b)ⁿ−1)',meaningful:'Kredit laptop, kendaraan, rumah, televisi.',objective:['Menjelaskan pengertian anuitas: anuitas = angsuran + bunga.','Menggunakan rumus cicilan tetap dengan bunga majemuk.','Menganalisis tabel anuitas dan sisa pinjaman.'],problem:'Pak Budi membeli televisi Rp6.000.000 dengan cicilan 5 bulan dan bunga 2%/bulan. Berapa cicilan tetap?',mindful:'Murid menyadari perbedaan cicilan bulanan kecil di awal dan semakin besar di akhir (bunga berkurang).',joyful:'Murid membuat tabel anuitas dan melihat bagaimana angsuran dan bunga berubah setiap periode.',activities:['Guru menanyakan pengalaman cicilan barang: televisi, sepeda motor, rumah.','Murid memahami: Anuitas = Angsuran + Bunga.','Guru membimbing rumus A = b·M·(1+b)ⁿ / ((1+b)ⁿ−1).','Murid menghitung cicilan Pak Budi dan membuat tabel.','Murid menghitung cicilan Bu Rani (Rp3.000.000, 6%/tahun, triwulanan, 1,5 tahun).','Murid membuat tabel anuitas Pak Amir (Rp12.000.000, 3%/bulan, 5 bulan).'],lkpd:['Pak Budi: M=Rp6.000.000, b=2%, n=5 bulan. Hitung cicilan tetap.','Bu Rani: M=Rp3.000.000, P=6%/tahun, triwulanan, 1,5 tahun. Hitung cicilan.','Pak Amir: M=Rp12.000.000, b=3%, n=5 bulan. Buat tabel anuitas (5 baris).']}];
+
+    const lkpdData=[{title:'LKPD 1: Bunga Majemuk - Pak Jaka',problem:'Pak Jaka menyimpan uang di bank Sejahtera sebesar Rp40.000.000. Bank ini menggunakan sistem bunga majemuk dengan suku bunga sebesar 6% setahun dan penggabungan bunga dilakukan setiap triwulan. Berapakah nilai simpanan pak Jaka setelah selesai periode kedua?',qs:['Tentukan nilai awal (M₀), suku bunga tahunan (P), dan periode (x).','Hitung jumlah periode dalam satu tahun: t = 12/x.','Hitung suku bunga per periode: b = P/t.','Hitung jumlah periode seluruhnya untuk 6 bulan: n.','Gunakan rumus Mₙ = M₀(1 + b)ⁿ untuk menghitung nilai akhir.']},{title:'LKPD 2: Bunga Majemuk - Ibu Susan',problem:'Ibu Susan menabung di sebuah bank swasta sebesar Rp12.000.000. Jika bank ini menerapkan sistem bunga majemuk 4% per tahun dengan periode pembungaan dilakukan setiap triwulan. Berapakah nilai simpanan Ibu Susan setelah 9 bulan?',qs:['Tentukan nilai awal (M₀), suku bunga tahunan (P), dan periode (x).','Hitung jumlah periode dalam satu tahun: t = 12/x.','Hitung suku bunga per periode: b = P/t.','Hitung jumlah periode seluruhnya untuk 9 bulan: n = 9/3 = 3.','Gunakan rumus Mₙ = M₀(1 + b)ⁿ dan bandingkan dengan contoh.']},{title:'LKPD 3: Bunga Majemuk - Hanin',problem:'Hanin menyimpan uang di bank sebesar Rp1.000.000,00 dan bank memberikan bunga 10%/tahun. Jika bunga tidak pernah diambil dan tidak ada biaya administrasi bank. Tentukan jumlah bunga yang diperoleh Hanin setelah modal mengendap selama 3 tahun.',qs:['Tentukan nilai awal (M₀) = Rp1.000.000.','Tentukan bunga tiap tahun 10%. Maka bunga total setelah 3 tahun adalah:','Bunga tahun 1 = 10% × 1.000.000 = Rp100.000','Bunga tahun 2 = 10% × 1.100.000 = Rp110.000','Bunga tahun 3 = 10% × 1.210.000 = Rp121.000, Total bunga = Rp331.000.']},{title:'LKPD 4: Anuitas - Pak Budi',problem:'Pak Budi ingin membeli sebuah televisi seharga Rp6.000.000. Untuk itu ia meminjam uang di koperasi dengan angsuran selama 5 bulan. Jika koperasi menerapkan bunga majemuk 2% perbulan, maka tentukanlah besarnya anuitas yang harus dibayar pak Budi setiap bulan',qs:['Tentukan nilai awal (M) = Rp6.000.000.','Tentukan besar bunga satu periode: b = 2% = 0,02.','Tentukan lama pinjaman: n = 5 bulan.','Gunakan rumus A = b·M·(1+b)ⁿ / ((1+b)ⁿ−1).','Hitung: A = (0,02)(6.000.000)(1,02)⁵ / ((1,02)⁵−1) = Rp1.272.950.']},{title:'LKPD 5: Anuitas - Bu Rani',problem:'Pada tanggal 1 Januari Bu Rani meminjam uang di koperasi sebesar Rp3.000.000 dengan suku bunga majemuk 6% per tahun. Pinjaman akan diangsur setiap 3 bulan sekali selama satu setengah tahun. Tentukan besar anuitas Bu Rani',qs:['Tentukan nilai awal (M) = Rp3.000.000.','Tentukan besar bunga satu periode: b = 6%/4 = 1,5% = 0,015.','Tentukan lama pinjaman: n = 1,5 tahun / 3 bulan = 6 periode.','Gunakan rumus A = b·M·(1+b)ⁿ / ((1+b)ⁿ−1).','Hitung: A = (0,015)(3.000.000)(1,015)⁶ / ((1,015)⁶−1) = Rp526.576.']},{title:'LKPD 6: Anuitas & Tabel - Pak Amir',problem:'Pak Amir membeli sebuah sepeda motor seharga Rp12.000.000 secara kredit di suatu dealer resmi dengan angsuran setiap bulan selama 5 bulan. Jika pihak dealer menerapkan bunga majemuk 3% perbulan, maka buatlah tabel anuitas untuk lima kali angsuran tersebut',qs:['Tentukan nilai awal (M) = Rp12.000.000.','Tentukan besar bunga satu periode: b = 3% = 0,03.','Tentukan lama pinjaman: n = 5 bulan.','Hitung cicilan: A = b·M·(1+b)ⁿ / ((1+b)ⁿ−1).','Buat tabel dengan kolom: No, Angsuran, Bunga, Anuitas, Sisa Pinjaman.']}];
+
+    const quizData=[{q:'Rumus bunga majemuk adalah ...',opts:['Mₙ = M₀(1 + b)ⁿ','Mₙ = M₀ + b × n','Mₙ = M₀ × b × n','Mₙ = M₀ / (1 + b)ⁿ'],ans:0},{q:'Dalam rumus Mₙ = M₀(1 + b)ⁿ, M₀ mewakili ...',opts:['nilai akhir','nilai awal','bunga per periode','jumlah periode'],ans:1},{q:'Untuk tabungan Rp40.000.000 bunga 6%/tahun dengan penggabungan triwulanan, jumlah periode dalam 6 bulan adalah ...',opts:['2 triwulan','3 triwulan','1 triwulan','4 triwulan'],ans:0},{q:'Jika periode bunga 3 bulan dan bunga tahunan 12%, maka bunga per periode adalah ...',opts:['1%','2%','3%','4%'],ans:2},{q:'Ibu Susan menabung Rp12.000.000 dengan bunga 4% per tahun, periode triwulanan, selama 9 bulan. Nilai akhir paling mendekati ...',opts:['Rp12.100.000','Rp12.250.000','Rp12.363.612','Rp12.500.000'],ans:2},{q:'Dalam contoh Hanin, modal Rp1.000.000 bunga 10%/tahun selama 3 tahun (tanpa biaya), total bunga adalah ...',opts:['Rp300.000','Rp331.000','Rp310.000','Rp320.000'],ans:1},{q:'Konversi periode untuk tabungan dihitung dengan rumus ...',opts:['t = 12 / x','t = x / 12','t = 12 × x','t = x - 12'],ans:0},{q:'Rumus untuk menghitung suku bunga per periode adalah ...',opts:['b = P / t','b = P × t','b = t / P','b = P + t'],ans:0}];
+
+    // Navigation
+    const navItems=document.querySelectorAll('.nav-item');
+    const tabs=document.querySelectorAll('.tab-content');
+    navItems.forEach(item=>{item.addEventListener('click',()=>{const tab=item.dataset.tab;navItems.forEach(n=>n.classList.remove('active'));item.classList.add('active');tabs.forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.getElementById('sidebar').classList.add('hidden');document.getElementById('sidebar').classList.remove('fixed','inset-0','z-40');window.scrollTo(0,0)})});
+    document.getElementById('mobile-menu-btn').addEventListener('click',()=>{const sb=document.getElementById('sidebar');sb.classList.toggle('hidden');if(!sb.classList.contains('hidden')){sb.classList.add('fixed','inset-0','z-40')}else{sb.classList.remove('fixed','inset-0','z-40')}});
+
+    // Render lessons
+    function renderLessons(){
+      lessons.forEach(l=>{
+        const el=document.getElementById('tab-l'+(l.no+4));
+        el.innerHTML=`<div class="card p-6 mb-4">
+          <p class="text-xs font-bold text-amber-600 uppercase tracking-wide mb-1">Pertemuan ${l.no} · 2 JP</p>
+          <h2 class="heading-font text-xl font-bold text-slate-800 mb-1">${l.title}</h2>
+          <p class="text-sm text-slate-600 mb-3">${l.focus}</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Mindful</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">Meaningful</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Joyful</span>
+          </div>
+          <div class="formula-box">${l.formula}</div>
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3"><h4 class="font-semibold text-sm mb-2">Tujuan Pembelajaran</h4><ol class="list-decimal list-inside text-xs text-slate-700 space-y-1">${l.objective.map(x=>'<li>'+x+'</li>').join('')}</ol></div>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3"><h4 class="font-semibold text-sm mb-2">Masalah Pemantik</h4><p class="text-xs text-amber-900">${l.problem}</p></div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3 mb-4">
+            <div class="callout callout-blue"><strong class="text-xs">Mindful:</strong><br><span class="text-xs">${l.mindful}</span></div>
+            <div class="callout callout-green"><strong class="text-xs">Meaningful:</strong><br><span class="text-xs">${l.meaningful}</span></div>
+            <div class="callout callout-amber"><strong class="text-xs">Joyful:</strong><br><span class="text-xs">${l.joyful}</span></div>
+          </div>
+        </div>
+        <div class="card p-6 mb-4">
+          <h4 class="font-semibold text-sm mb-3">Sintaks Kegiatan</h4>
+          <div class="space-y-3">${l.activities.map((a,i)=>'<div class="flex gap-3 items-start"><div class="step-num text-xs">'+(i+1)+'</div><div class="bg-slate-50 border border-slate-200 rounded-lg p-2 flex-1 text-xs text-slate-700">'+a+'</div></div>').join('')}</div>
+        </div>
+        <div class="card p-6">
+          <h4 class="font-semibold text-sm mb-2">LKPD Singkat</h4>
+          <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">${l.lkpd.map(x=>'<li>'+x+'</li>').join('')}</ol>
+          <div class="callout callout-purple mt-3"><strong class="text-xs">Refleksi:</strong> <span class="text-xs">Apa strategi yang kamu gunakan? Bagian mana yang masih perlu diperbaiki?</span></div>
+        </div>`;
+      });
+    }
+
+    function renderLkpd(){
+      document.getElementById('lkpd-list').innerHTML=lkpdData.map(item=>`<div class="card p-5 mb-4"><h4 class="font-semibold text-sm mb-2">${item.title}</h4><div class="callout callout-amber mb-3"><strong class="text-xs">Masalah:</strong> <span class="text-xs">${item.problem}</span></div><ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">${item.qs.map(q=>'<li>'+q+'</li>').join('')}</ol></div>`).join('');
+    }
+
+    function renderMap(){
+      document.getElementById('map-tbody').innerHTML=lessons.map(l=>`<tr><td class="border border-slate-200 p-2 font-bold">${l.no}</td><td class="border border-slate-200 p-2">${l.title}</td><td class="border border-slate-200 p-2">${l.focus}</td><td class="border border-slate-200 p-2">LKPD, diskusi, refleksi</td></tr>`).join('');
+    }
+
+    // Calculators
+    const fmt=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(Math.round(n));
+    const rp=n=>'Rp'+fmt(n);
+    function calcInt(){const m=+document.getElementById('ci-m').value,i=+document.getElementById('ci-i').value/100,n=+document.getElementById('ci-n').value;if(m<=0||n<=0)return;const s=m*(1+i*n),c=m*Math.pow(1+i,n);document.getElementById('res-int').innerHTML=`<p>Bunga tunggal: <strong>${rp(s)}</strong></p><p>Bunga majemuk: <strong>${rp(c)}</strong></p><p>Selisih: <strong>${rp(c-s)}</strong></p>`}
+    function calcAnn(){const pv=+document.getElementById('cn-pv').value,i=+document.getElementById('cn-i').value/100,n=+document.getElementById('cn-n').value;if(pv<=0||i<=0||n<=0)return;const a=pv*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1),tot=a*n;document.getElementById('res-ann').innerHTML=`<p>Cicilan: <strong>${rp(a)}</strong>/periode</p><p>Total: <strong>${rp(tot)}</strong></p><p>Total bunga: <strong>${rp(tot-pv)}</strong></p>`}
+
+    // Simulation
+    function drawSim(){
+      const canvas=document.getElementById('sim-canvas'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+      ctx.clearRect(0,0,W,H);
+      const m=+document.getElementById('sm-m').value,years=+document.getElementById('sm-y').value;
+      const rates=[+document.getElementById('sm-r1').value,+document.getElementById('sm-r2').value,+document.getElementById('sm-r3').value];
+      if(m<=0||years<=0)return;
+      const data=rates.map(r=>Array.from({length:years+1},(_,t)=>m*Math.pow(1+r/100,t)));
+      const max=Math.max(...data.flat());
+      const pad=50;
+      ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;
+      for(let g=0;g<=5;g++){const y=pad+(H-2*pad)*g/5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();ctx.fillStyle='#64748b';ctx.font='11px sans-serif';ctx.fillText(fmt(max*(1-g/5)),4,y+4)}
+      const colors=['#2563eb','#16a34a','#f59e0b'];
+      data.forEach((series,idx)=>{ctx.strokeStyle=colors[idx];ctx.lineWidth=3;ctx.beginPath();series.forEach((v,t)=>{const x=pad+(W-2*pad)*t/years,y=H-pad-(H-2*pad)*v/max;t===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.stroke();ctx.fillStyle=colors[idx];ctx.font='12px sans-serif';ctx.fillText(`${rates[idx]}% → ${rp(series[years])}`,W-220,28+idx*20)});
+      document.getElementById('sim-result').innerHTML=`Semakin tinggi suku bunga dan semakin lama waktu, semakin besar pertumbuhan. Nilai tertinggi: <strong>${rp(Math.max(data[0][years],data[1][years],data[2][years]))}</strong>.`;
+    }
+
+    // Quiz
+    let quizScore=0,answered=0;
+    function renderQuiz(){
+      const c=document.getElementById('quiz-container');c.innerHTML='';
+      quizData.forEach((q,i)=>{const d=document.createElement('div');d.className='mb-4 p-3 bg-slate-50 rounded-lg';d.innerHTML=`<p class="font-medium text-sm mb-2">${i+1}. ${q.q}</p><div class="space-y-2">${q.opts.map((o,j)=>`<button class="quiz-opt w-full text-left px-3 py-2 border rounded text-sm bg-white" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>`;c.appendChild(d)});
+      c.querySelectorAll('.quiz-opt').forEach(btn=>{btn.addEventListener('click',function(){const qi=+this.dataset.q,oi=+this.dataset.o;const sibs=c.querySelectorAll(`[data-q="${qi}"]`);if(sibs[0].classList.contains('correct')||sibs[0].classList.contains('wrong'))return;sibs.forEach(s=>s.style.pointerEvents='none');if(oi===quizData[qi].ans){this.classList.add('correct');quizScore++}else{this.classList.add('wrong');sibs[quizData[qi].ans].classList.add('correct')}answered++;if(answered===quizData.length){document.getElementById('quiz-score').classList.remove('hidden');document.getElementById('quiz-score-text').textContent=`Skor: ${quizScore}/${quizData.length}`}})});
+    }
+    function resetQuiz(){quizScore=0;answered=0;document.getElementById('quiz-score').classList.add('hidden');renderQuiz()}
+
+    // Data SDK
+    let allRecords=[];
+    const dataHandler={onDataChanged(data){allRecords=data;renderHistory()}};
+    function renderHistory(){
+      const c=document.getElementById('reflect-history');
+      if(!allRecords.length){c.innerHTML='<p class="text-sm text-slate-400 italic">Belum ada refleksi tersimpan.</p>';return}
+      c.innerHTML='<h4 class="font-semibold text-sm text-slate-700 mb-2">Riwayat Refleksi</h4>';
+      allRecords.slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='bg-slate-50 rounded-lg p-3 text-sm';d.innerHTML=`<div class="flex justify-between"><strong>${r.student_name||''}</strong><span class="text-xs text-slate-400">${r.module_completed||''}</span></div><p class="text-slate-600 mt-1">${r.reflection||''}</p>${r.score?`<span class="text-xs text-amber-600">Skor: ${r.score}</span>`:''}`;c.appendChild(d)});
+    }
+    function showToast(msg,ok=true){const t=document.createElement('div');t.className='toast';t.style.background=ok?'#16a34a':'#dc2626';t.textContent=msg;document.getElementById('toast-container').appendChild(t);setTimeout(()=>t.remove(),3000)}
+
+    document.getElementById('reflect-form').addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(allRecords.length>=999){showToast('Batas 999 data tercapai!',false);return}
+      const btn=document.getElementById('ref-submit');btn.disabled=true;btn.textContent='Menyimpan...';
+      const result=await window.dataSdk.create({student_name:document.getElementById('ref-name').value,module_completed:document.getElementById('ref-mod').value,score:0,reflection:document.getElementById('ref-text').value,completed_at:new Date().toISOString()});
+      btn.disabled=false;btn.textContent='Simpan Refleksi';
+      if(result.isOk){showToast('Refleksi tersimpan!');document.getElementById('ref-text').value=''}else showToast('Gagal menyimpan.',false);
+    });
+
+    async function saveQuizScore(){
+      if(allRecords.length>=999){showToast('Batas 999 data tercapai!',false);return}
+      const name=document.getElementById('ref-name').value||'Anonim';
+      const result=await window.dataSdk.create({student_name:name,module_completed:'Kuis',score:quizScore,reflection:`Skor kuis: ${quizScore}/${quizData.length}`,completed_at:new Date().toISOString()});
+      if(result.isOk)showToast('Skor tersimpan!');else showToast('Gagal menyimpan.',false);
+    }
+
+    (async function(){
+      const r=await window.dataSdk.init(dataHandler);
+      if(!r.isOk)console.error('SDK init failed');
+      renderLessons();
+      renderLkpd();
+      renderMap();
+      renderQuiz();
+      lucide.createIcons();
+    })();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a152c70491c9fe21',t:'MTc4MzA0OTA2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
